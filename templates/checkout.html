@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma berish</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style> body { background-color: #0f172a; font-family: sans-serif; } </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-xl shadow-2xl p-6">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Buyurtmani rasmiylashtirish</h2>
+        
+        <div class="mb-4 border-b pb-4">
+            {% for item in cart_items %}
+            <div class="flex justify-between text-sm mb-1">
+                <span>{{ item.name }} x{{ item.qty }}</span>
+                <span class="font-bold">{{ item.subtotal }} so'm</span>
+            </div>
+            {% endfor %}
+            <div class="flex justify-between font-bold text-lg mt-2 text-blue-600">
+                <span>Jami:</span>
+                <span>{{ total_price }} so'm</span>
+            </div>
+        </div>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Ism Familiya</label>
+                <input type="text" name="full_name" required class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Telefon raqam</label>
+                <input type="tel" name="phone" placeholder="+998..." required class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Manzil (Lokatsiya)</label>
+                <textarea name="address" rows="3" placeholder="Shahar, tuman, ko'cha, uy yoki Google Maps havolasi..." required class="mt-1 block w-full border border-gray-300 rounded-md p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg shadow-lg transition transform active:scale-95">
+                Buyurtma berish
+            </button>
+        </form>
+        
+        <a href="{% url 'home' %}" class="block text-center mt-4 text-gray-500 text-sm hover:underline">Orqaga</a>
+    </div>
+</body>
+</html>
